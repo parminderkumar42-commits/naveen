@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNNY — Senior Graphic Designer & Visual Strategist</title>
+    <meta name="description" content="Official editorial portfolio of Sunny, a Senior Graphic Designer specializing in Brand Identity, Visual Systems, UI/UX, Advertising, and Packaging Design.">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="SUNNY — Graphic Designer & Visual Strategist">
+    <meta property="og:description" content="Visual identity, digital experiences, typography, and high-impact design systems.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#FAF8F5',       /* Warm Cream / Warm Off-white */
+                            card: '#F2EFE9',     /* Soft neutral card background */
+                            dark: '#0F0F10',     /* Deep Obsidian Text */
+                            muted: '#6B6966',    /* Muted Editorial Grey */
+                            border: '#E2DEC',   /* Subtle border */
+                            accent: '#C84B31',   /* Terracotta / Rust Accent */
+                            accentHover: '#A83B23'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D2C2A;
+            border-radius: 3px;
+        }
+
+        /* Custom Cursor Styles */
+        .cursor-dot, .cursor-ring {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            border-radius: 50%;
+            transition: opacity 0.3s ease, transform 0.15s ease-out;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #0F0F10;
+        }
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(15, 15, 16, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #FAF8F5;
+            background: transparent;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .cursor-ring.active-view {
+            width: 80px;
+            height: 80px;
+            background-color: #0F0F10;
+            border-color: #0F0F10;
+        }
+
+        /* Editorial Typography Stacking */
+        .text-huge {
+            font-size: clamp(3rem, 9vw, 11rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+        }
+        
+        .stroke-text {
+            -webkit-text-stroke: 1.5px #0F0F10;
+            color: transparent;
+            transition: color 0.4s ease;
+        }
+        .stroke-text:hover {
+            color: #0F0F10;
+        }
+
+        /* Noise Texture Overlay */
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Image Hover Zoom & Overlay */
+        .img-reveal-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        .img-reveal-wrapper img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+        .img-reveal-wrapper:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Modal Overlay Blur */
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Hide Scrollbar for Playground Carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-dark font-sans antialiased selection:bg-brand-dark selection:text-brand-bg relative overflow-x-hidden bg-noise">
+
+    <!-- CUSTOM CURSOR (Desktop only) -->
+    <div id="cursor-dot" class="cursor-dot hidden md:block"></div>
+    <div id="cursor-ring" class="cursor-ring hidden md:block"></div>
+
+    <!-- 01 — LOADING SCREEN -->
+    <div id="loader" class="fixed inset-0 z-[10000] bg-brand-dark text-brand-bg flex flex-col justify-between p-8 md:p-16 transition-transform duration-1000 cubic-bezier(0.77, 0, 0.175, 1)">
+        <div class="flex justify-between items-start font-display text-sm tracking-widest uppercase">
+            <span>SUNNY</span>
+            <span>PORTFOLIO ©2026</span>
+        </div>
+        <div class="my-auto">
+            <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-8xl tracking-tight mb-4">
+                VISUAL <span class="text-brand-accent italic font-serif">EXPERIENCES</span>
+            </h1>
+            <p class="text-brand-muted text-sm md:text-base max-w-md">Graphic Design, Brand Identity, UI/UX, Advertising & Digital Motion</p>
+        </div>
+        <div class="flex justify-between items-end border-t border-white/20 pt-6">
+            <div class="text-xs uppercase tracking-widest text-white/60">Loading Assets...</div>
+            <div id="loader-counter" class="font-display font-bold text-6xl md:text-8xl text-brand-accent">00</div>
+        </div>
+    </div>
+
+    <!-- 02 — NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6 px-6 md:px-12" id="main-header">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Brand Logo / Name -->
+            <a href="#hero" class="group flex items-center gap-3">
+                <span class="w-3 h-3 bg-brand-accent rounded-full group-hover:scale-150 transition-transform duration-300"></span>
+                <span class="font-display font-bold text-xl md:text-2xl tracking-tighter uppercase">SUNNY</span>
+                <span class="text-xs text-brand-muted hidden sm:inline-block border-l border-brand-dark/20 pl-3">DESIGN / IDENTITY</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center gap-8 bg-brand-dark/5 backdrop-blur-md px-8 py-3 rounded-full border border-brand-dark/10 shadow-sm">
+                <a href="#selected-work" class="text-xs font-semibold uppercase tracking-widest hover:text-brand-accent transition-colors">Work</a>
+                <a href="#about" class="text-xs font-semibold uppercase tracking-widest hover:text-brand-accent transition-colors">About</a>
+                <a href="#skills" class="text-xs font-semibold uppercase tracking-widest hover:text-brand-accent transition-colors">Skills</a>
+                <a href="#playground" class="text-xs font-semibold uppercase tracking-widest hover:text-brand-accent transition-colors">Playground</a>
+                <a href="#contact" class="text-xs font-semibold uppercase tracking-widest hover:text-brand-accent transition-colors">Contact</a>
+            </nav>
+
+            <!-- Availability Tag & Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:flex items-center gap-2 text-xs uppercase font-bold tracking-wider bg-brand-dark text-brand-bg px-5 py-2.5 rounded-full hover:bg-brand-accent transition-all duration-300 transform hover:-translate-y-0.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Let's Talk</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden w-12 h-12 bg-brand-dark text-brand-bg rounded-full flex items-center justify-center focus:outline-none" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-dark text-brand-bg z-40 flex flex-col justify-between p-8 translate-x-full transition-transform duration-500 ease-in-out md:hidden">
+        <div class="flex justify-between items-center border-b border-white/10 pb-6">
+            <span class="font-display font-bold text-xl uppercase">SUNNY</span>
+            <button id="close-menu-btn" class="text-white/70 hover:text-white p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6 my-auto text-3xl font-display font-bold uppercase tracking-tight">
+            <a href="#selected-work" class="mobile-nav-link hover:text-brand-accent transition-colors">01. Selected Work</a>
+            <a href="#about" class="mobile-nav-link hover:text-brand-accent transition-colors">02. About & Bio</a>
+            <a href="#skills" class="mobile-nav-link hover:text-brand-accent transition-colors">03. Capabilities</a>
+            <a href="#playground" class="mobile-nav-link hover:text-brand-accent transition-colors">04. Creative Lab</a>
+            <a href="#contact" class="mobile-nav-link hover:text-brand-accent transition-colors">05. Contact</a>
+        </div>
+        <div class="border-t border-white/10 pt-6 flex justify-between items-center text-xs text-white/60">
+            <span>PALWAL, HARYANA (121102)</span>
+            <span>2026 EDITION</span>
+        </div>
+    </div>
+
+    <!-- 03 — HERO SECTION -->
+    <section id="hero" class="min-h-screen pt-32 pb-16 px-6 md:px-12 flex flex-col justify-between relative overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+            
+            <!-- Left Headline Content -->
+            <div class="lg:col-span-8 z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-dark/5 border border-brand-dark/10 text-xs font-mono mb-6 uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                    <span>Graphic Designer & Visual Director</span>
+                </div>
+                
+                <h1 class="text-huge font-display font-extrabold uppercase leading-none tracking-tight mb-6">
+                    HELLO, I'M <br>
+                    <span class="text-brand-accent">SUNNY.</span>
+                </h1>
+
+                <p class="text-lg md:text-2xl text-brand-dark/80 max-w-2xl font-light leading-relaxed mb-8">
+                    I turn complex ideas into <span class="font-bold underline decoration-brand-accent decoration-2">visual experiences</span>, iconic brand identities, digital interfaces, and high-conversion editorial campaigns.
+                </p>
+
+                <div class="flex flex-wrap gap-3 font-mono text-xs uppercase tracking-widest text-brand-muted">
+                    <span class="px-3 py-1 border border-brand-dark/10 rounded-md">Brand Identity</span>
+                    <span class="px-3 py-1 border border-brand-dark/10 rounded-md">Logo Design</span>
+                    <span class="px-3 py-1 border border-brand-dark/10 rounded-md">UI / UX</span>
+                    <span class="px-3 py-1 border border-brand-dark/10 rounded-md">Packaging</span>
+                    <span class="px-3 py-1 border border-brand-dark/10 rounded-md">Social Media</span>
+                </div>
+            </div>
+
+            <!-- Right Hero Visual Collage / Artwork -->
+            <div class="lg:col-span-4 relative flex justify-center items-center">
+                <div class="relative w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl group border-4 border-white/80 bg-brand-card">
+                    <!-- Layered Double Exposure Image Showcase -->
+                    <img id="hero-img-main" src="sunny 1.jpg" onError="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80'" alt="Sunny Editorial Visual" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-brand-bg">
+                        <span class="text-xs uppercase font-mono tracking-widest text-brand-accent">Featured Art Direction</span>
+                        <h3 class="font-display font-bold text-lg">Double Exposure Series '26</h3>
+                    </div>
+                </div>
+
+                <!-- Floating Editorial Tag -->
+                <div class="absolute -bottom-6 -left-6 bg-brand-dark text-brand-bg p-4 rounded-xl shadow-xl hidden sm:block max-w-[180px] text-xs font-mono">
+                    <p class="text-brand-accent font-bold mb-1">01 / 10 ASSETS</p>
+                    <p class="text-white/80">Blending surrealism with grid typography.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="max-w-7xl mx-auto w-full flex justify-between items-end border-t border-brand-dark/10 pt-6 text-xs font-mono uppercase tracking-widest text-brand-muted">
+            <span>[ SCROLL TO EXPLORE ]</span>
+            <div class="flex items-center gap-2">
+                <span>PALWAL, HARYANA — 121102</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 — INTRODUCTION STATEMENT -->
+    <section class="py-24 px-6 md:px-12 bg-brand-dark text-brand-bg relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-xs font-mono uppercase tracking-widest text-brand-accent mb-8">02 — STATEMENT</div>
+            
+            <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight uppercase tracking-tight mb-12">
+                "I DESIGN VISUAL STORIES THAT CONNECT <span class="text-brand-accent italic font-serif">PEOPLE</span>, BRANDS AND IDEAS."
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-7 text-lg md:text-xl text-white/80 font-light leading-relaxed">
+                    <p class="mb-6">
+                        I’m Sunny, a senior graphic designer focused on transforming ideas into strong visual identities, multi-platform campaigns, intuitive interfaces, and editorial experiences.
+                    </p>
+                    <p>
+                        I combine strategy, custom typography, intentional composition, and experimental visual storytelling to build work that commands attention and leaves a lasting cultural mark.
+                    </p>
+                </div>
+                <div class="md:col-span-5 border-l border-white/10 pl-6 md:pl-10 space-y-6 text-xs font-mono text-white/60">
+                    <div>
+                        <div class="text-white font-bold uppercase mb-1">CORE SPECIALIZATIONS</div>
+                        <p>Brand Strategy, Visual Systems, Logo Marks, Editorial Layouts, UI/UX Prototyping.</p>
+                    </div>
+                    <div>
+                        <div class="text-white font-bold uppercase mb-1">DESIGN TOOLKIT</div>
+                        <p>Adobe Photoshop, Illustrator, CorelDRAW, Figma, Premiere Pro.</p>
+                    </div>
+                    <div>
+                        <div class="text-white font-bold uppercase mb-1">STATUS</div>
+                        <p class="text-emerald-400 font-bold">● Available for Freelance & Select Agency Contracts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 — SELECTED WORK (GALLERY + CMS DATA) -->
+    <section id="selected-work" class="py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-brand-dark/10 pb-8">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">03 — PORTFOLIO</span>
+                <h2 class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight mt-2">SELECTED WORK</h2>
+            </div>
+            <p class="text-brand-muted text-sm md:text-base max-w-md mt-4 md:mt-0 font-light">
+                A curated collection of brand identities, promotional campaigns, packaging designs, and digital experiences.
+            </p>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="flex flex-wrap gap-2 mb-12 font-mono text-xs uppercase" id="project-filters">
+            <button class="filter-btn active px-4 py-2 rounded-full bg-brand-dark text-brand-bg transition-all" data-category="all">All Projects (6)</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-brand-card text-brand-dark hover:bg-brand-dark/10 transition-all" data-category="Branding">Brand Identity</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-brand-card text-brand-dark hover:bg-brand-dark/10 transition-all" data-category="Campaign">Advertising</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-brand-card text-brand-dark hover:bg-brand-dark/10 transition-all" data-category="Packaging">Packaging</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-brand-card text-brand-dark hover:bg-brand-card transition-all" data-category="UI/UX">UI / UX</button>
+        </div>
+
+        <!-- Project Grid Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14" id="projects-grid">
+            <!-- Dynamic JavaScript Content Injected Here -->
+        </div>
+    </section>
+
+    <!-- 06 — FULL CASE STUDY MODAL / DRAWER -->
+    <div id="case-study-modal" class="fixed inset-0 z-[9000] modal-backdrop bg-brand-dark/90 text-brand-bg hidden flex-col opacity-0 transition-opacity duration-400 overflow-y-auto">
+        <!-- Close Bar -->
+        <div class="sticky top-0 z-50 bg-brand-dark/80 backdrop-blur-md px-6 md:px-12 py-6 border-b border-white/10 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span id="cs-number" class="text-xs font-mono text-brand-accent">01 / 06</span>
+                <span id="cs-category-badge" class="text-xs font-mono uppercase bg-white/10 px-3 py-1 rounded-full">BRAND IDENTITY</span>
+            </div>
+            <button id="close-modal-btn" class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest bg-brand-accent hover:bg-brand-accentHover text-white px-5 py-2.5 rounded-full transition-all">
+                <span>Close Study</span>
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Case Study Dynamic Body -->
+        <div class="max-w-5xl mx-auto px-6 py-12 md:py-20 w-full" id="cs-content">
+            <!-- Rendered dynamically -->
+        </div>
+    </div>
+
+    <!-- 07 — ABOUT ME & BIOGRAPHY -->
+    <section id="about" class="py-28 px-6 md:px-12 bg-brand-card relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Portrait Image -->
+            <div class="lg:col-span-5 relative">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative border-2 border-brand-dark/10">
+                    <img src="sunny 2.jpg" onError="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'" alt="Sunny Portrait Visual" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent"></div>
+                </div>
+                
+                <div class="absolute -bottom-6 -right-6 bg-brand-dark text-brand-bg p-6 rounded-2xl hidden sm:block max-w-xs shadow-xl">
+                    <p class="font-display font-bold text-2xl text-brand-accent">4+ YEARS</p>
+                    <p class="text-xs text-white/70 font-mono uppercase mt-1">Transforming visual concepts into high-impact brand systems.</p>
+                </div>
+            </div>
+
+            <!-- Right Editorial Story -->
+            <div class="lg:col-span-7">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">04 — ABOUT SUNNY</span>
+                <h2 class="text-3xl sm:text-5xl font-display font-bold uppercase tracking-tight mt-2 mb-8">
+                    DESIGNER BY CRAFT. <br>
+                    <span class="text-brand-accent italic font-serif">STORYTELLER</span> BY INSTINCT.
+                </h2>
+
+                <div class="space-y-6 text-brand-dark/80 text-base md:text-lg font-light leading-relaxed">
+                    <p>
+                        I approach design not merely as decoration, but as a strategic visual language. Whether crafting a logo mark for an emerging tech enterprise or designing a high-conversion social media campaign, my goal is always clarity, distinctiveness, and emotional impact.
+                    </p>
+                    <p>
+                        Over the past several years, I have collaborated with brand founders, marketing agencies, and creative studios. My methodology fuses timeless typography principles with modern digital layout techniques.
+                    </p>
+                </div>
+
+                <!-- Personal Info Matrix -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-10 pt-8 border-t border-brand-dark/10 text-xs font-mono">
+                    <div>
+                        <span class="text-brand-muted block mb-1">LOCATION</span>
+                        <span class="font-bold text-brand-dark">Palwal, Haryana - 121102</span>
+                    </div>
+                    <div>
+                        <span class="text-brand-muted block mb-1">PHONE</span>
+                        <span class="font-bold text-brand-dark">+91 7027565506</span>
+                    </div>
+                    <div>
+                        <span class="text-brand-muted block mb-1">ROLE</span>
+                        <span class="font-bold text-brand-dark">Senior Graphic Designer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 08 — SKILLS & INTERACTIVE CAPABILITIES -->
+    <section id="skills" class="py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-brand-dark/10 pb-6">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">05 — CAPABILITIES</span>
+                <h2 class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight mt-2">SPECIALIZATIONS</h2>
+            </div>
+            <p class="text-brand-muted text-sm font-mono mt-4 md:mt-0">[ HOVER TO EXPLORE CONCEPT PREVIEWS ]</p>
+        </div>
+
+        <!-- Interactive Skills List -->
+        <div class="space-y-4" id="skills-container">
+            <!-- Skill Items -->
+            <div class="skill-row border-b border-brand-dark/10 py-6 flex justify-between items-center group cursor-pointer transition-colors hover:border-brand-accent" data-preview="sunny 1.jpg">
+                <span class="font-display font-bold text-2xl sm:text-4xl md:text-5xl uppercase group-hover:text-brand-accent transition-colors">BRAND IDENTITY & LOGO DESIGN</span>
+                <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-40 group-hover:opacity-100 group-hover:text-brand-accent transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+            </div>
+
+            <div class="skill-row border-b border-brand-dark/10 py-6 flex justify-between items-center group cursor-pointer transition-colors hover:border-brand-accent" data-preview="sunny 4.jpg">
+                <span class="font-display font-bold text-2xl sm:text-4xl md:text-5xl uppercase group-hover:text-brand-accent transition-colors">ADVERTISING & MARKETING CREATIVES</span>
+                <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-40 group-hover:opacity-100 group-hover:text-brand-accent transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+            </div>
+
+            <div class="skill-row border-b border-brand-dark/10 py-6 flex justify-between items-center group cursor-pointer transition-colors hover:border-brand-accent" data-preview="sunny 6.png">
+                <span class="font-display font-bold text-2xl sm:text-4xl md:text-5xl uppercase group-hover:text-brand-accent transition-colors">PRODUCT PACKAGING & LABEL DESIGN</span>
+                <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-40 group-hover:opacity-100 group-hover:text-brand-accent transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+            </div>
+
+            <div class="skill-row border-b border-brand-dark/10 py-6 flex justify-between items-center group cursor-pointer transition-colors hover:border-brand-accent" data-preview="sunny 7.png">
+                <span class="font-display font-bold text-2xl sm:text-4xl md:text-5xl uppercase group-hover:text-brand-accent transition-colors">EXPRESSIVE TYPOGRAPHY & POSTERS</span>
+                <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-40 group-hover:opacity-100 group-hover:text-brand-accent transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+            </div>
+
+            <div class="skill-row border-b border-brand-dark/10 py-6 flex justify-between items-center group cursor-pointer transition-colors hover:border-brand-accent" data-preview="ChatGPT Image Sep 2, 2026, 01_42_49 PM.png">
+                <span class="font-display font-bold text-2xl sm:text-4xl md:text-5xl uppercase group-hover:text-brand-accent transition-colors">UI / UX & DIGITAL SURFACES</span>
+                <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-40 group-hover:opacity-100 group-hover:text-brand-accent transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+            </div>
+        </div>
+
+        <!-- 09 — SOFTWARE TOOLS MATRIX -->
+        <div class="mt-20 pt-12 border-t border-brand-dark/10">
+            <span class="text-xs font-mono uppercase tracking-widest text-brand-muted mb-6 block">DESIGN SOFTWARE STACK</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
+                <div class="bg-brand-card p-6 rounded-xl border border-brand-dark/5 hover:border-brand-accent transition-colors">
+                    <span class="font-display font-bold text-lg block mb-1">PHOTOSHOP</span>
+                    <span class="text-xs font-mono text-brand-muted">Raster / Composite</span>
+                </div>
+                <div class="bg-brand-card p-6 rounded-xl border border-brand-dark/5 hover:border-brand-accent transition-colors">
+                    <span class="font-display font-bold text-lg block mb-1">ILLUSTRATOR</span>
+                    <span class="text-xs font-mono text-brand-muted">Vector & Branding</span>
+                </div>
+                <div class="bg-brand-card p-6 rounded-xl border border-brand-dark/5 hover:border-brand-accent transition-colors">
+                    <span class="font-display font-bold text-lg block mb-1">COREL DRAW</span>
+                    <span class="text-xs font-mono text-brand-muted">Print & Packaging</span>
+                </div>
+                <div class="bg-brand-card p-6 rounded-xl border border-brand-dark/5 hover:border-brand-accent transition-colors">
+                    <span class="font-display font-bold text-lg block mb-1">FIGMA</span>
+                    <span class="text-xs font-mono text-brand-muted">UI / UX Prototyping</span>
+                </div>
+                <div class="bg-brand-card p-6 rounded-xl border border-brand-dark/5 hover:border-brand-accent transition-colors">
+                    <span class="font-display font-bold text-lg block mb-1">PREMIERE PRO</span>
+                    <span class="text-xs font-mono text-brand-muted">Motion & Reels</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 — PROFESSIONAL EXPERIENCE -->
+    <section class="py-24 px-6 md:px-12 bg-brand-dark text-brand-bg">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex justify-between items-end mb-16 border-b border-white/10 pb-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">06 — TIMELINE</span>
+                    <h2 class="text-3xl sm:text-5xl font-display font-bold uppercase tracking-tight mt-2">EXPERIENCE</h2>
+                </div>
+                <span class="text-xs font-mono text-white/50 hidden sm:block">2023 — PRESENT</span>
+            </div>
+
+            <div class="space-y-8 font-sans">
+                <!-- Experience Row 1 -->
+                <div class="border-b border-white/10 pb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 text-brand-accent font-mono text-sm font-bold">2025 — PRESENT</div>
+                    <div class="md:col-span-5">
+                        <h3 class="font-display font-bold text-xl uppercase">SENIOR GRAPHIC DESIGNER</h3>
+                        <p class="text-xs font-mono text-white/60">Creative Studio / Independent Consultant</p>
+                    </div>
+                    <div class="md:col-span-4 text-sm text-white/70 leading-relaxed font-light">
+                        Leading visual identity overhauls, high-concept ad creatives, and packaging projects for international clients.
+                    </div>
+                </div>
+
+                <!-- Experience Row 2 -->
+                <div class="border-b border-white/10 pb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 text-brand-accent font-mono text-sm font-bold">2024 — 2025</div>
+                    <div class="md:col-span-5">
+                        <h3 class="font-display font-bold text-xl uppercase">LEAD VISUAL DESIGNER</h3>
+                        <p class="text-xs font-mono text-white/60">Digital Marketing & Branding Agency</p>
+                    </div>
+                    <div class="md:col-span-4 text-sm text-white/70 leading-relaxed font-light">
+                        Supervised a team of 4 designers creating social campaigns, print marketing collateral, and promotional video assets.
+                    </div>
+                </div>
+
+                <!-- Experience Row 3 -->
+                <div class="border-b border-white/10 pb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 text-brand-accent font-mono text-sm font-bold">2023 — 2024</div>
+                    <div class="md:col-span-5">
+                        <h3 class="font-display font-bold text-xl uppercase">GRAPHIC & UI DESIGNER</h3>
+                        <p class="text-xs font-mono text-white/60">TechNova Studio</p>
+                    </div>
+                    <div class="md:col-span-4 text-sm text-white/70 leading-relaxed font-light">
+                        Designed mobile UI interfaces, website layouts, logo vector systems, and corporate stationery design packages.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11 — TESTIMONIALS ("IN THEIR WORDS") -->
+    <section class="py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-xs font-mono uppercase tracking-widest text-brand-accent mb-2">07 — TESTIMONIALS</div>
+        <h2 class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight mb-16">IN THEIR WORDS</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-brand-card p-8 rounded-2xl border border-brand-dark/5 flex flex-col justify-between">
+                <p class="text-base md:text-lg font-serif italic text-brand-dark/90 leading-relaxed mb-8">
+                    "Sunny took our vague branding concept and turned it into an extraordinary visual system. Our sales increased 40% after launching the new packaging."
+                </p>
+                <div class="border-t border-brand-dark/10 pt-4 font-mono text-xs">
+                    <div class="font-bold text-brand-dark uppercase">ARAV SHARMA</div>
+                    <div class="text-brand-muted">Founder, Nova Solutions</div>
+                </div>
+            </div>
+
+            <div class="bg-brand-card p-8 rounded-2xl border border-brand-dark/5 flex flex-col justify-between">
+                <p class="text-base md:text-lg font-serif italic text-brand-dark/90 leading-relaxed mb-8">
+                    "The typography, composition, and color palette Sunny delivered were beyond our expectations. A master of modern visual direction!"
+                </p>
+                <div class="border-t border-brand-dark/10 pt-4 font-mono text-xs">
+                    <div class="font-bold text-brand-dark uppercase">MEERA KAPOOR</div>
+                    <div class="text-brand-muted">Marketing Director, GreenLeaf Cafe</div>
+                </div>
+            </div>
+
+            <div class="bg-brand-card p-8 rounded-2xl border border-brand-dark/5 flex flex-col justify-between">
+                <p class="text-base md:text-lg font-serif italic text-brand-dark/90 leading-relaxed mb-8">
+                    "Fast turnaround, incredible attention to pixel detail, and seamless creative communication. Sunny is our go-to designer for every launch."
+                </p>
+                <div class="border-t border-brand-dark/10 pt-4 font-mono text-xs">
+                    <div class="font-bold text-brand-dark uppercase">ROHAN MEHTA</div>
+                    <div class="text-brand-muted">Co-Founder, FitPulse Fitness</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 — CREATIVE PLAYGROUND & EXPERIMENTS -->
+    <section id="playground" class="py-28 px-6 md:px-12 bg-brand-dark text-brand-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-white/10 pb-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">08 — EXPERIMENTS</span>
+                    <h2 class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight mt-2">CREATIVE LAB</h2>
+                </div>
+                <p class="text-white/60 text-sm max-w-md font-mono mt-4 md:mt-0">
+                    Visual studies, poster explorations, surreal double-exposure compositions, and typography tests.
+                </p>
+            </div>
+
+            <!-- Playground Gallery Carousel -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Experiment 1 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10 aspect-square">
+                    <img src="sunny 7.png" onError="this.src='https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80'" alt="Typography Poster Explorations" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs font-mono text-brand-accent uppercase">POSTER LAB</span>
+                        <h4 class="font-display font-bold text-lg text-white">Motivational Type Grid</h4>
+                    </div>
+                </div>
+
+                <!-- Experiment 2 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10 aspect-square">
+                    <img src="sunny 1.jpg" onError="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80'" alt="Double Exposure Silhouette" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs font-mono text-brand-accent uppercase">SURREALISM</span>
+                        <h4 class="font-display font-bold text-lg text-white">Mountain Sunset Silhouette</h4>
+                    </div>
+                </div>
+
+                <!-- Experiment 3 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10 aspect-square">
+                    <img src="sunny 5.jpg" onError="this.src='https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'" alt="Fashion Ad Art Direction" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs font-mono text-brand-accent uppercase">FASHION EDITORIAL</span>
+                        <h4 class="font-display font-bold text-lg text-white">Jeanswest AW25 Poster</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13 — CONTACT SECTION & FORM -->
+    <section id="contact" class="py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            
+            <!-- Contact Left Info -->
+            <div class="lg:col-span-5">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">09 — INQUIRIES</span>
+                <h2 class="text-4xl sm:text-6xl font-display font-bold uppercase tracking-tight mt-2 mb-8">
+                    LET'S MAKE <br>
+                    SOMETHING <br>
+                    <span class="text-brand-accent italic font-serif">GREAT.</span>
+                </h2>
+
+                <p class="text-brand-dark/80 text-lg font-light leading-relaxed mb-8">
+                    Have a project, brand launch, redesign, or creative opportunity in mind? Fill out the details or send a direct email.
+                </p>
+
+                <div class="space-y-4 font-mono text-sm">
+                    <div>
+                        <span class="text-brand-muted block text-xs">DIRECT EMAIL</span>
+                        <a href="mailto:rathoresunny2006@gmail.com" class="font-bold text-lg hover:text-brand-accent transition-colors">rathoresunny2006@gmail.com</a>
+                    </div>
+                    <div>
+                        <span class="text-brand-muted block text-xs">PHONE / WHATSAPP</span>
+                        <a href="tel:+917027565506" class="font-bold text-lg hover:text-brand-accent transition-colors">+91 7027565506</a>
+                    </div>
+                    <div>
+                        <span class="text-brand-muted block text-xs">LOCATION</span>
+                        <span class="font-bold text-brand-dark">Palwal, Haryana — 121102</span>
+                    </div>
+                    <div>
+                        <span class="text-brand-muted block text-xs">SOCIAL ARCHIVES</span>
+                        <div class="flex gap-4 mt-2 font-bold text-xs">
+                            <a href="#" class="hover:text-brand-accent transition-colors">BEHANCE</a>
+                            <a href="#" class="hover:text-brand-accent transition-colors">DRIBBBLE</a>
+                            <a href="#" class="hover:text-brand-accent transition-colors">INSTAGRAM</a>
+                            <a href="#" class="hover:text-brand-accent transition-colors">LINKEDIN</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-7 bg-brand-card p-8 sm:p-12 rounded-3xl border border-brand-dark/10 shadow-sm">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-mono uppercase font-bold text-brand-dark mb-2">Your Name *</label>
+                            <input type="text" required placeholder="Arav Sharma" class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono uppercase font-bold text-brand-dark mb-2">Email Address *</label>
+                            <input type="email" required placeholder="arav@company.com" class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-mono uppercase font-bold text-brand-dark mb-2">Project Category</label>
+                        <select class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
+                            <option>Brand Identity & Logo</option>
+                            <option>Advertising / Marketing Creatives</option>
+                            <option>Product Packaging & Label</option>
+                            <option>UI / UX Mobile & Web Design</option>
+                            <option>Full Creative Direction</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-mono uppercase font-bold text-brand-dark mb-2">Message & Timeline *</label>
+                        <textarea required rows="4" placeholder="Tell me about your project goals, deliverables, and estimated timeline..." class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-dark text-brand-bg font-mono text-xs uppercase tracking-widest font-bold py-4 rounded-xl hover:bg-brand-accent transition-all duration-300 flex items-center justify-center gap-2">
+                        <span>SEND PROJECT BRIEF</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <div id="form-success" class="hidden text-center py-12">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl uppercase mb-2">MESSAGE RECEIVED</h3>
+                    <p class="text-sm text-brand-muted font-mono">Thank you! Sunny will review your project brief and get back to you within 24 hours.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 14 — FOOTER -->
+    <footer class="bg-brand-dark text-brand-bg pt-20 pb-10 px-6 md:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12 pb-16 border-b border-white/10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-accent">SUNNY — GRAPHIC DESIGNER</span>
+                    <h2 class="text-huge font-display font-extrabold uppercase leading-none tracking-tighter mt-4">
+                        SUNNY
+                    </h2>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-8 text-xs font-mono">
+                    <div>
+                        <span class="text-white/40 block mb-2">NAVIGATION</span>
+                        <ul class="space-y-1">
+                            <li><a href="#selected-work" class="hover:text-brand-accent transition-colors">Work</a></li>
+                            <li><a href="#about" class="hover:text-brand-accent transition-colors">About</a></li>
+                            <li><a href="#skills" class="hover:text-brand-accent transition-colors">Capabilities</a></li>
+                            <li><a href="#playground" class="hover:text-brand-accent transition-colors">Playground</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="text-white/40 block mb-2">LEGAL / EDITION</span>
+                        <p>© 2026 SUNNY</p>
+                        <p class="text-white/40">ALL RIGHTS RESERVED</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-white/50 gap-4">
+                <p>DESIGNED WITH INTENTION & ART DIRECTION</p>
+                <a href="#hero" class="hover:text-white transition-colors flex items-center gap-1">
+                    <span>BACK TO TOP</span>
+                    <i data-lucide="arrow-up" class="w-3 h-3"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT & CMS DATA ENGINE -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // CMS DATA STRUCTURE - PROJECTS
+        const projectsData = [
+            {
+                id: "nova-branding",
+                number: "01",
+                category: "Branding",
+                title: "NOVA TECH & BRAND MATRIX",
+                client: "Nova Tech Solutions",
+                year: "2026",
+                services: "Brand Identity, Logo Mark, Business Stationery, Guidelines",
+                heroImage: "ChatGPT Image Sep 2, 2026, 01_51_04 PM.png",
+                secondaryImage: "ChatGPT Image Sep 2, 2026, 01_44_12 PM.png",
+                description: "A sleek, geometric brand identity system designed for a high-growth tech enterprise, complete with cards, envelopes, calendars, and digital brand assets.",
+                overview: "Nova Tech requested a modern, premium corporate identity that conveys innovation, precision, and executive trust.",
+                challenge: "Balancing sophisticated gold-accented print collateral with high-tech digital aesthetics across diverse media.",
+                solution: "Engineered an abstract 'N' monogram emblem combined with dark obsidian surfaces and gold foil print finishing."
+            },
+            {
+                id: "surreal-double-exposure",
+                number: "02",
+                category: "Campaign",
+                title: "SURREAL DOUBLE EXPOSURE SERIES",
+                client: "Editorial Art Lab",
+                year: "2026",
+                services: "Art Direction, Digital Compositing, Visual Storytelling",
+                heroImage: "sunny 1.jpg",
+                secondaryImage: "sunny 2.jpg",
+                description: "A surreal editorial visual series blending human silhouettes with mountain landscapes, sunsets, and cinematic nature elements.",
+                overview: "Created for an art-directed campaign exploring the connection between human emotion and wild landscapes.",
+                challenge: "Seamlessly blending lighting tones, atmospheric depth, and silhouette edges across high-resolution imagery.",
+                solution: "Utilized multi-layer mask blending in Adobe Photoshop to create an evocative, timeless visual journey."
+            },
+            {
+                id: "botanical-packaging",
+                number: "03",
+                category: "Packaging",
+                title: "VERDA & HERBORA BOTANICALS",
+                client: "Verda Organics & Herbora",
+                year: "2025",
+                services: "Product Packaging, Label Design, 3D Render Mockups",
+                heroImage: "sunny 6.png",
+                secondaryImage: "ChatGPT Image Sep 2, 2026, 01_38_37 PM.png",
+                description: "Sustainable luxury packaging for organic skincare, dark chocolates, kombucha beverages, and herbal wellness supplements.",
+                overview: "Developing an eco-luxury aesthetic that appeals to conscious consumers without compromising high-end tactile quality.",
+                challenge: "Differentiating 12 distinct product packaging SKUs while maintaining unified brand recognition.",
+                solution: "Implemented rich forest green palette, refined serif typography, and tactile kraft textures."
+            },
+            {
+                id: "sony-jeanswest-ad",
+                number: "04",
+                category: "Campaign",
+                title: "SONY & JEANSWEST AW25 CAMPAIGNS",
+                client: "Sony Audio & Jeanswest",
+                year: "2025",
+                services: "Advertising Creatives, Poster Design, Commercial Layouts",
+                heroImage: "sunny 4.jpg",
+                secondaryImage: "sunny 5.jpg",
+                description: "Commercial advertising posters for Sony wireless noise-canceling headphones and Jeanswest AW25 winter fashion collection.",
+                overview: "High-impact retail and digital ad posters created to capture immediate attention in busy urban environments.",
+                challenge: "Highlighting key audio feature callouts while preserving a sleek, minimal glassmorphism visual language.",
+                solution: "Integrated translucent glass cards with bold typography: 'THINK LESS, FEEL MORE'."
+            },
+            {
+                id: "motivational-typography",
+                number: "05",
+                category: "Branding",
+                title: "MOTIVATIONAL TYPOGRAPHY LAB",
+                client: "Self-Initiated / Studio Project",
+                year: "2025",
+                services: "Typography, Print Posters, Kinetic Type",
+                heroImage: "sunny 7.png",
+                secondaryImage: "sunny 1.jpg",
+                description: "An experimental collection of 20 expressive quote posters featuring custom brush typography, neon effects, and distressed textures.",
+                overview: "A design study exploring how varied font styles influence emotional perception of motivational statements.",
+                challenge: "Creating 20 unique layouts without repeating structural patterns or typographic compositions.",
+                solution: "Explored chalkboard textures, glowing neon tubing, vintage woodcut typography, and clean Swiss grids."
+            },
+            {
+                id: "digital-marketing-grid",
+                number: "06",
+                category: "UI/UX",
+                title: "OMNICHANNEL MARKETING CREATIVES",
+                client: "Growth Metric & Cafe Clients",
+                year: "2024",
+                services: "Social Media Design, Ad Banners, UI Components",
+                heroImage: "ChatGPT Image Sep 2, 2026, 01_42_49 PM.png",
+                secondaryImage: "ChatGPT Image Sep 2, 2026, 01_51_04 PM.png",
+                description: "A comprehensive grid of 20 high-performing promotional banners, food menus, smart watch UI ads, and real estate flyers.",
+                overview: "Crafting digital marketing graphics engineered to maximize click-through rates across Instagram, Facebook, and Web.",
+                challenge: "Maintaining high artistic standards under rapid campaign delivery constraints.",
+                solution: "Built a modular layout system in Adobe Illustrator & Figma that allowed fast customization of offer badges."
+            }
+        ];
+
+        // 01. LOADER ANIMATION
+        window.addEventListener('load', () => {
+            let counter = 0;
+            const counterEl = document.getElementById('loader-counter');
+            const loaderEl = document.getElementById('loader');
+
+            const interval = setInterval(() => {
+                counter += Math.floor(Math.random() * 12) + 1;
+                if (counter >= 100) {
+                    counter = 100;
+                    counterEl.textContent = '100';
+                    clearInterval(interval);
+
+                    setTimeout(() => {
+                        loaderEl.style.transform = 'translateY(-100%)';
+                    }, 400);
+                } else {
+                    counterEl.textContent = counter < 10 ? '0' + counter : counter;
+                }
+            }, 60);
+        });
+
+        // 02. RENDER PROJECTS INTO GRID
+        function renderProjects(categoryFilter = 'all') {
+            const gridContainer = document.getElementById('projects-grid');
+            gridContainer.innerHTML = '';
+
+            const filteredProjects = categoryFilter === 'all' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === categoryFilter);
+
+            filteredProjects.forEach((proj) => {
+                const card = document.createElement('div');
+                card.className = "project-card group cursor-pointer border border-brand-dark/10 rounded-2xl overflow-hidden bg-brand-card transition-all duration-500 hover:shadow-2xl";
+                card.setAttribute('data-id', proj.id);
+
+                card.innerHTML = `
+                    <div class="img-reveal-wrapper aspect-[4/3] bg-brand-dark/5 relative">
+                        <img src="${proj.heroImage}" onError="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80'" alt="${proj.title}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-brand-dark/80 text-brand-bg backdrop-blur-md px-3 py-1 rounded-full text-xs font-mono">
+                            ${proj.number} / ${proj.category}
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-display font-bold text-2xl uppercase group-hover:text-brand-accent transition-colors">${proj.title}</h3>
+                                <span class="font-mono text-xs text-brand-muted">${proj.year}</span>
+                            </div>
+                            <p class="text-sm text-brand-dark/70 font-light line-clamp-2 mb-4">${proj.description}</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-brand-dark/10 text-xs font-mono font-bold uppercase text-brand-accent">
+                            <span>VIEW CASE STUDY</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-2 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openCaseStudy(proj));
+                gridContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // INITIAL RENDER
+        renderProjects();
+
+        // FILTER BUTTON CLICK HANDLERS
+        document.querySelectorAll('#project-filters button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('#project-filters button').forEach(b => {
+                    b.classList.remove('bg-brand-dark', 'text-brand-bg');
+                    b.classList.add('bg-brand-card', 'text-brand-dark');
+                });
+
+                e.target.classList.remove('bg-brand-card', 'text-brand-dark');
+                e.target.classList.add('bg-brand-dark', 'text-brand-bg');
+
+                const cat = e.target.getAttribute('data-category');
+                renderProjects(cat);
+            });
+        });
+
+        // 03. CASE STUDY MODAL DRAWER
+        const modal = document.getElementById('case-study-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function openCaseStudy(proj) {
+            document.getElementById('cs-number').textContent = `${proj.number} / 06`;
+            document.getElementById('cs-category-badge').textContent = proj.category;
+
+            const csContent = document.getElementById('cs-content');
+            csContent.innerHTML = `
+                <div class="mb-12">
+                    <span class="text-xs font-mono text-brand-accent uppercase block mb-2">${proj.client} — ${proj.year}</span>
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-display font-bold uppercase leading-tight mb-6">${proj.title}</h1>
+                    <p class="text-lg md:text-xl text-white/80 font-light max-w-3xl leading-relaxed">${proj.description}</p>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="rounded-2xl overflow-hidden mb-12 border border-white/10 aspect-[16/9] bg-white/5">
+                    <img src="${proj.heroImage}" onError="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80'" alt="${proj.title}" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Meta Details -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 py-8 border-y border-white/10 font-mono text-xs mb-12">
+                    <div>
+                        <span class="text-white/40 block mb-1">SERVICES</span>
+                        <span class="text-white font-bold">${proj.services}</span>
+                    </div>
+                    <div>
+                        <span class="text-white/40 block mb-1">CLIENT</span>
+                        <span class="text-white font-bold">${proj.client}</span>
+                    </div>
+                    <div>
+                        <span class="text-white/40 block mb-1">TIMELINE</span>
+                        <span class="text-white font-bold">${proj.year} Edition</span>
+                    </div>
+                </div>
+
+                <!-- Narrative Sections -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 text-sm leading-relaxed text-white/80 font-light">
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-white uppercase mb-3 text-brand-accent">01. OVERVIEW</h4>
+                        <p>${proj.overview}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-white uppercase mb-3 text-brand-accent">02. THE CHALLENGE</h4>
+                        <p>${proj.challenge}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-white uppercase mb-3 text-brand-accent">03. THE SOLUTION</h4>
+                        <p>${proj.solution}</p>
+                    </div>
+                </div>
+
+                <!-- Secondary Image Gallery -->
+                <div class="rounded-2xl overflow-hidden mb-12 border border-white/10 aspect-[16/9] bg-white/5">
+                    <img src="${proj.secondaryImage}" onError="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80'" alt="${proj.title} Gallery" class="w-full h-full object-cover">
+                </div>
+
+                <div class="text-center pt-8 border-t border-white/10">
+                    <button id="cs-close-inner" class="bg-white text-brand-dark font-mono text-xs uppercase font-bold px-8 py-4 rounded-full hover:bg-brand-accent hover:text-white transition-all">
+                        BACK TO ALL PROJECTS
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+
+            document.getElementById('cs-close-inner').addEventListener('click', closeCaseStudy);
+        }
+
+        function closeCaseStudy() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 400);
+        }
+
+        closeModalBtn.addEventListener('click', closeCaseStudy);
+
+        // 04. CUSTOM CURSOR BEHAVIOR
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+
+        window.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            
+            cursorDot.style.transform = `translate3d(${clientX - 4}px, ${clientY - 4}px, 0)`;
+            cursorRing.style.transform = `translate3d(${clientX - 20}px, ${clientY - 20}px, 0)`;
+        });
+
+        // Hover Effect on Project Cards
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('.project-card') || e.target.closest('.skill-row')) {
+                cursorRing.classList.add('active-view');
+                cursorRing.textContent = 'VIEW';
+            } else {
+                cursorRing.classList.remove('active-view');
+                cursorRing.textContent = '';
+            }
+        });
+
+        // 05. CONTACT FORM HANDLER
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+        });
+
+        // 06. MOBILE MENU OVERLAY
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+    </script>
+</body>
+</html>
